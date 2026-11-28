@@ -1,0 +1,17 @@
+{
+  "patchId": "catalog-edit",
+  "title": "Catalog patch baseline",
+  "context": "Consult the retained export record.",
+  "snapshots": [
+    { "id": "snapshot-a", "label": "Export A", "reference": "retained-export-a", "document": { "version": 1, "items": ["red", "blue"], "active": false } },
+    { "id": "snapshot-b", "label": "Export B", "reference": "retained-export-b", "document": { "version": 2, "items": ["red", "green"], "active": false } }
+  ],
+  "operations": [
+    { "op": "test", "path": "/version", "value": 1 },
+    { "op": "copy", "from": "/items", "path": "/previous" },
+    { "op": "add", "path": "/items/-", "value": "gold" },
+    { "op": "move", "from": "/items/0", "path": "/items/2" },
+    { "op": "replace", "path": "/active", "value": true },
+    { "op": "remove", "path": "/version" }
+  ]
+}
